@@ -23,7 +23,7 @@
 		<PackageProjectUrl>https://github.com/KadavasKingdom/LabApiExtensions</PackageProjectUrl>
 		<Authors>$(AssemblyName);KadavasKingdom;SlejmUr</Authors>
 		<Copyright>(c) 2025-2026 KadavasKingdom</Copyright>
-		<Version>0.4.0</Version>
+		<Version>0.5.0</Version>
 		<FileVersion>$(Version)</FileVersion>
 		<PackageId>KadavasKingdom.LabApiExtensions</PackageId>
 		<PackageTags>scpsl;labapi;labapi-dependency</PackageTags>
@@ -32,15 +32,13 @@
 	<!-- Nuget References -->
 	<ItemGroup>
 		<PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" PrivateAssets="all" ExcludeAssets="runtime" ReferenceOutputAssembly="false" Private="true" />
-		<PackageReference Include="Northwood.LabAPI" Version="1.1.7" Publicize="true" PrivateAssets="all" ExcludeAssets="runtime" ReferenceOutputAssembly="false" Private="true">
-		  <IncludeAssets>compile; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-		</PackageReference>
 	</ItemGroup>
 	
 	<!-- DLL References -->
 	<ItemGroup>
-		<Reference Include="Assembly-CSharp" Publicize="true" Private="false" />
+		<Reference Include="Northwood.SCPSL" Publicize="true" Private="false" />
 		<Reference Include="Mirror" Publicize="true" Private="false" />
+		<Reference Include="LabApi" Publicize="true" Private="false" />
 		<Reference Include="Pooling" Private="false" />
 		<Reference Include="UnityEngine.CoreModule" Private="false" />
 		<Reference Include="UnityEngine.PhysicsModule" Private="false" />

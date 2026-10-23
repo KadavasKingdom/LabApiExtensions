@@ -1,4 +1,5 @@
 using InventorySystem.Items;
+using InventorySystem.Items.Identifiers;
 
 namespace LabApiExtensions.FakeExtension;
 

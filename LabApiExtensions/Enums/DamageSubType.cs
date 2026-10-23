@@ -1,3 +1,4 @@
+using InventorySystem.Items;
 using PlayerRoles.PlayableScps.Scp3114;
 using PlayerRoles.PlayableScps.Scp939;
 using PlayerStatsSystem;
