@@ -18,6 +18,7 @@
 	<!-- DLL References -->
 	<ItemGroup>
 		<Reference Include="Northwood.SCPSL" Publicize="true" Private="false" />
+		<Reference Include="NorthwoodLib" Publicize="true" Private="false" />
 		<Reference Include="Mirror" Publicize="true" Private="false" />
 		<Reference Include="Pooling" Private="false" />
 		<Reference Include="UnityEngine.PhysicsModule" Private="false" />
