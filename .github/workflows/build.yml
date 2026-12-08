@@ -19,5 +19,7 @@ jobs:
       contents: write
       packages: read
     uses: KadavasKingdom/workflows/.github/workflows/build.yml@main
+    with:
+      steam_branch: 'pulic-beta'
     secrets:
       gh_token: ${{ secrets.GITHUB_TOKEN }}
