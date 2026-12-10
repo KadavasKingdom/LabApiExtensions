@@ -100,7 +100,7 @@ public static class PlayerFakeRpcExtension
 		player.SendFakeRPC(AlphaWarheadActivationPanel.Instance, nameof(AlphaWarheadActivationPanel.Instance.RpcDenied), [permissionFlags]);
 	}
 
-	/// <inheritdoc cref="AlphaWarheadController.RpcShake(bool)" />
+	/// <inheritdoc cref="AlphaWarheadController.RpcDetonate(bool)" />
 	public static void SetFakeWarheadShake(this Player player, bool earnAchievement = false)
 	{
 		if (AlphaWarheadController.Singleton == null)
@@ -108,18 +108,7 @@ public static class PlayerFakeRpcExtension
 			return;
 		}
 
-		player.SendFakeRPC(AlphaWarheadController.Singleton, nameof(AlphaWarheadController.Singleton.RpcShake), [earnAchievement]);
-	}
-
-	/// <inheritdoc cref="AlphaWarheadNukesitePanel.RpcLeverSound" />
-	public static void SetFakeWarheadPanelLeverSound(this Player player)
-	{
-		if (AlphaWarheadNukesitePanel.Singleton == null)
-		{
-			return;
-		}
-
-		player.SendFakeRPC(AlphaWarheadNukesitePanel.Singleton, nameof(AlphaWarheadNukesitePanel.Singleton.RpcLeverSound));
+		player.SendFakeRPC(AlphaWarheadController.Singleton, nameof(AlphaWarheadController.Singleton.RpcDetonate), [earnAchievement]);
 	}
 
 	/// <inheritdoc cref="PrismaticCloud.RpcDespawn" />
@@ -155,15 +144,15 @@ public static class PlayerFakeRpcExtension
 		player.SendFakeRPC(locker, nameof(MapGeneration.Distributors.Locker.RpcPlayDenied), [chamberId, perms]);
 	}
 
-	/// <inheritdoc cref="MapGeneration.Distributors.Scp079Generator.RpcDenied(DoorPermissionFlags)" />
-	public static void SetFakeLockerDenied(this Player player, MapGeneration.Distributors.Scp079Generator generator, DoorPermissionFlags perms)
+	/// <inheritdoc cref="MapGeneration.Distributors.GeneratorBase.RpcDenied(DoorPermissionFlags)" />
+	public static void SetFakeLockerDenied(this Player player, MapGeneration.Distributors.GeneratorBase generator, DoorPermissionFlags perms)
 	{
 		if (generator == null)
 		{
 			return;
 		}
 
-		player.SendFakeRPC(generator, nameof(MapGeneration.Distributors.Scp079Generator.RpcDenied), [perms]);
+		player.SendFakeRPC(generator, nameof(MapGeneration.Distributors.GeneratorBase.RpcDenied), [perms]);
 	}
 
 	/// <inheritdoc cref="AirlockController.RpcAlarm" />

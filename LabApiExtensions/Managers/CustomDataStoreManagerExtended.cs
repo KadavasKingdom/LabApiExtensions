@@ -15,10 +15,8 @@ public static class CustomDataStoreManagerExtended
 	public static void EnsureExists<TStore>()
 		where TStore : CustomDataStore
 	{
-		if (!CustomDataStoreManager.IsRegistered<TStore>())
-		{
-			CustomDataStoreManager.RegisterStore<TStore>();
-		}
+		Type type = typeof(TStore);
+		EnsureExists(type);
 	}
 
 	/// <summary>
@@ -27,7 +25,7 @@ public static class CustomDataStoreManagerExtended
 	/// <param name="type">The type to register.</param>
 	public static void EnsureExists(Type type)
 	{
-		if (!CustomDataStoreManager.IsRegistered(type))
+		if (!CustomDataStoreManager.Handlers.ContainsKey(type))
 		{
 			RegisterStore(type);
 		}
@@ -55,36 +53,49 @@ public static class CustomDataStoreManagerExtended
 			return false;
 		}
 
-		if (CustomDataStoreManager.RegisteredStores.Contains(dataStoreType))
+		if (CustomDataStoreManager.Handlers.ContainsKey(dataStoreType))
 		{
 			return false;
 		}
 
-		MethodInfo method = typeof(CustomDataStore).GetMethod(nameof(CustomDataStore.GetOrAdd), BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-		if (method == null)
+		MethodInfo getOrAddMethod = typeof(CustomDataStore).GetMethod(nameof(CustomDataStore.GetOrAdd), BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+		if (getOrAddMethod == null)
 		{
 			return false;
 		}
 
-		method = method.MakeGenericMethod(dataStoreType);
-		CustomDataStoreManager.GetOrAddMethods.Add(dataStoreType, method);
-		MethodInfo method2 = typeof(CustomDataStore).GetMethod(nameof(CustomDataStore.Destroy), BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-		if (method2 == null)
+		getOrAddMethod = getOrAddMethod.MakeGenericMethod(dataStoreType);
+		MethodInfo destroyMethod = typeof(CustomDataStore).GetMethod(nameof(CustomDataStore.Destroy), BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+		if (destroyMethod == null)
 		{
 			return false;
 		}
 
-		method2 = method2.MakeGenericMethod(dataStoreType);
-		CustomDataStoreManager.DestroyMethods.Add(dataStoreType, method2);
-		MethodInfo method3 = typeof(CustomDataStore).GetMethod(nameof(CustomDataStore.DestroyAll), BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-		if (method3 == null)
+		destroyMethod = destroyMethod.MakeGenericMethod(dataStoreType);
+		MethodInfo destroyAllMethod = typeof(CustomDataStore).GetMethod(nameof(CustomDataStore.DestroyAll), BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+		if (destroyAllMethod == null)
 		{
 			return false;
 		}
 
-		method3 = method3.MakeGenericMethod(dataStoreType);
-		CustomDataStoreManager.DestroyAllMethods.Add(dataStoreType, method3);
-		CustomDataStoreManager.RegisteredStores.Add(dataStoreType);
+		destroyAllMethod = destroyAllMethod.MakeGenericMethod(dataStoreType);
+
+		StoreHandler value = new()
+		{
+			AddPlayer = player =>
+			{
+				getOrAddMethod.Invoke(null, [player]);
+			},
+			RemovePlayer = player =>
+			{
+				destroyMethod.Invoke(null, [player]);
+			},
+			DestroyAll = () =>
+			{
+				destroyAllMethod.Invoke(null, []);
+			},
+		};
+
 		return true;
 	}
 
@@ -112,7 +123,7 @@ public static class CustomDataStoreManagerExtended
 			return [];
 		}
 
-		if (!CustomDataStoreManager.IsRegistered(dataStoreType))
+		if (!CustomDataStoreManager.Handlers.ContainsKey(dataStoreType))
 		{
 			return [];
 		}
@@ -134,7 +145,7 @@ public static class CustomDataStoreManagerExtended
 		where TStore : CustomDataStore
 	{
 		Type dataStoreType = typeof(TStore);
-		if (!CustomDataStoreManager.IsRegistered<TStore>())
+		if (!CustomDataStoreManager.Handlers.ContainsKey(dataStoreType))
 		{
 			return [];
 		}
@@ -159,7 +170,7 @@ public static class CustomDataStoreManagerExtended
 			return [];
 		}
 
-		if (!CustomDataStoreManager.IsRegistered(dataStoreType))
+		if (!CustomDataStoreManager.Handlers.ContainsKey(dataStoreType))
 		{
 			return [];
 		}
@@ -185,7 +196,7 @@ public static class CustomDataStoreManagerExtended
 			return null;
 		}
 
-		if (!CustomDataStoreManager.IsRegistered(dataStoreType))
+		if (!CustomDataStoreManager.Handlers.ContainsKey(dataStoreType))
 		{
 			RegisterStore(dataStoreType);
 		}
@@ -218,7 +229,7 @@ public static class CustomDataStoreManagerExtended
 			return false;
 		}
 
-		if (!CustomDataStoreManager.IsRegistered(dataStoreType))
+		if (!CustomDataStoreManager.Handlers.ContainsKey(dataStoreType))
 		{
 			RegisterStore(dataStoreType);
 		}
